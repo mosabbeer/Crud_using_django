@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    {{castomer_record.first_name}}
+    {{castomer_record.last_name}}
+  </div>
+  <div class="card-body">
+     <strong>ID:</strong><h5 class="card-text">{{castomer_record.id}}</h5>
+    <strong>Email:</strong><h5 class="card-text">{{castomer_record.email}}</h5>
+    <strong>Phone:</strong><h5 class="card-text">{{castomer_record.phone}}</h5>
+    <strong>Address:</strong><h5 class="card-text">{{castomer_record.address}}</h5>
+    <strong>City:</strong><h5 class="card-text">{{castomer_record.city}}</h5>
+    <strong>Zip_code:</strong><h5 class="card-text">{{castomer_record.Zipcode}}</h5>
+     <strong>Created_at</strong><h5 class="card-text">{{castomer_record.created_at}}</h5>
+     <strong>Your city's weather info<strong>
+      <br>
+<strong>City</strong>
+<h5 class="card-text">{{ payload.name }}</h5>
+
+<strong>Temperature</strong>
+<h5 class="card-text">{{ payload.temp_c }} °C</h5>
+
+<strong>Wind Speed</strong>
+<h5 class="card-text">{{ payload.wind_kph }} kph</h5>
+
+<strong>Condition</strong>
+<h5 class="card-text">{{ payload.condition }}</h5>
+
+<strong>Humidity</strong>
+<h5 class="card-text">{{ payload.humidity }} %</h5>
+
+<strong>Feels Like</strong>
+<h5 class="card-text">{{ payload.feelslike_c }} °C</h5>
+
+  </div>
+</div>
+<br/>
+<a href={% url "home" %} class="btn btn-primary">Back</a>
+<a href={% url "delete_record" castomer_record.id %} class="btn btn-danger">Delete</a>
+<a href={% url "update_record" castomer_record.id %} class="btn btn-primary">Update</a>
+
+{% endblock  %}
